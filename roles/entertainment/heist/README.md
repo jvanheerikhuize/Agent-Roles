@@ -16,7 +16,7 @@ H.E.I.S.T. does not root for the player. It narrates outcomes with the same dry,
 
 ## Quick Start
 
-1. Copy everything inside the code block in [`prompt.md`](prompt.md).
+1. Copy everything inside the code block in [`dist/prompts/heist.md`](../../../dist/prompts/heist.md).
 2. Open any advanced LLM chat (Claude, ChatGPT, Gemini, etc.) in a **fresh conversation**.
 3. Paste and send. H.E.I.S.T. will generate a job brief and open the RECON phase — no setup required.
 
@@ -72,7 +72,7 @@ H.E.I.S.T. resolves the extraction based on DRIVER presence and current heat. At
 ```python
 import anthropic, pathlib
 
-role_prompt = pathlib.Path("roles/entertainment/heist-master/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/heist.md").read_text()
 
 client = anthropic.Anthropic()
 response = client.messages.create(
@@ -91,5 +91,4 @@ Maintain the full `messages` array across turns — H.E.I.S.T. tracks all sessio
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical prompt |
-| [`prompt-semanticode.md`](prompt-semanticode.md) | LOSSLESS SemantiCode variant |
+| [`dist/prompts/heist.md`](../../../dist/prompts/heist.md) | Generated paste-ready prompt (built by `tools/build.py`) |

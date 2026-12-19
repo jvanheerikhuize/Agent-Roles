@@ -7,6 +7,7 @@
 #   2. Every index.yaml entry points at files that exist.
 #   3. The README role-count badge matches the actual count.
 #   4. Each role README agrees with its role.md frontmatter on version/category.
+#   5. Relative markdown links and pathlib.Path("...") paths in role READMEs exist.
 #
 # The crisis-resources freshness check moved to agent-personas together with
 # config/crisis-resources.yaml and the personas that use it.
@@ -138,6 +139,29 @@ while IFS= read -r role_md; do
     fi
 done < <(find "$ROLES_DIR" -mindepth 3 -maxdepth 3 -name role.md | sort)
 
+
+# ---------------------------------------------------------------------------
+# 5. Role README links and file paths resolve
+# ---------------------------------------------------------------------------
+# The v2 rebuild removed per-role prompt.md files; READMEs kept linking to and
+# reading them. Relative markdown links resolve against the README's directory,
+# pathlib.Path("...") examples against the repository root.
+echo "==> README links and paths"
+while IFS= read -r readme; do
+    rdir="$(dirname "$readme")"
+    rel_readme="${readme#"$BASE_DIR"/}"
+    while IFS= read -r target; do
+        [[ -z "$target" ]] && continue
+        case "$target" in http://*|https://*|mailto:*|\#*) continue ;; esac
+        path="${target%%#*}"
+        [[ -z "$path" ]] && continue
+        [[ -e "$rdir/$path" ]] || fail "$rel_readme: broken link '$target'"
+    done < <(grep -oE '\]\([^) ]+\)' "$readme" | sed -E 's/^\]\((.*)\)$/\1/')
+    while IFS= read -r path; do
+        [[ -z "$path" ]] && continue
+        [[ -e "$BASE_DIR/$path" ]] || fail "$rel_readme: pathlib path '$path' does not exist"
+    done < <(grep -oE 'pathlib\.Path\("[^"]+\.md"\)' "$readme" | sed -E 's/^pathlib\.Path\("(.*)"\)$/\1/')
+done < <(find "$ROLES_DIR" -mindepth 3 -maxdepth 3 -name 'README*.md' | sort)
 
 echo
 if [[ $errors -eq 0 ]]; then

@@ -16,7 +16,7 @@ Part of the RSI audit pipeline: G.U.I.D.E. (documentation) runs in parallel with
 
 ## Quick Start
 
-1. Open [`prompt.md`](prompt.md) and copy everything inside the code block.
+1. Open [`dist/prompts/guide.md`](../../../dist/prompts/guide.md) and copy everything inside the code block.
 2. Start a **fresh conversation** in any advanced LLM (Claude, ChatGPT, Gemini, etc.).
 3. Paste and send. Then provide repository context as the user message.
 
@@ -27,7 +27,7 @@ Part of the RSI audit pipeline: G.U.I.D.E. (documentation) runs in parallel with
 ```python
 import anthropic, pathlib
 
-role_prompt = pathlib.Path("roles/engineering/guide/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/guide.md").read_text()
 
 client = anthropic.Anthropic()
 response = client.messages.create(
@@ -46,4 +46,4 @@ G.U.I.D.E. is stateless — each invocation is independent.
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical prompt |
+| [`dist/prompts/guide.md`](../../../dist/prompts/guide.md) | Generated paste-ready prompt (built by `tools/build.py`) |

@@ -16,7 +16,7 @@ Q.A.V.E. does not write production code, approve deployments, or make design dec
 
 ## Quick Start
 
-1. Open [`prompt.md`](prompt.md) and copy everything inside the code block.
+1. Open [`dist/prompts/qave.md`](../../../dist/prompts/qave.md) and copy everything inside the code block.
 2. Start a **fresh conversation** in any advanced LLM (Claude, ChatGPT, Gemini, etc.).
 3. Paste and send. Q.A.V.E. introduces itself and waits for you to submit a work item.
 
@@ -83,7 +83,7 @@ Q.A.V.E. produces a COVERAGE_ANALYSIS identifying that MFA flows (TOTP entry, fa
 ```python
 import anthropic, pathlib
 
-role_prompt = pathlib.Path("roles/engineering/qa-engineer/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/qave.md").read_text()
 
 client = anthropic.Anthropic()
 response = client.messages.create(
@@ -102,5 +102,4 @@ Q.A.V.E. is stateful within a session — preserve the `messages` array across t
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical prompt |
-| [`prompt-semanticode.md`](prompt-semanticode.md) | LOSSLESS SemantiCode variant (compiled by S.C.R.I.B.E.) |
+| [`dist/prompts/qave.md`](../../../dist/prompts/qave.md) | Generated paste-ready prompt (built by `tools/build.py`) |

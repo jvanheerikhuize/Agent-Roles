@@ -16,7 +16,7 @@ Part of the RSI audit pipeline: S.P.A.R.K. (innovation) runs in parallel with S.
 
 ## Quick Start
 
-1. Open [`prompt.md`](prompt.md) and copy everything inside the code block.
+1. Open [`dist/prompts/spark.md`](../../../dist/prompts/spark.md) and copy everything inside the code block.
 2. Start a **fresh conversation** in any advanced LLM (Claude, ChatGPT, Gemini, etc.).
 3. Paste and send. Then provide repository context as the user message.
 
@@ -27,7 +27,7 @@ Part of the RSI audit pipeline: S.P.A.R.K. (innovation) runs in parallel with S.
 ```python
 import anthropic, pathlib
 
-role_prompt = pathlib.Path("roles/engineering/spark/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/spark.md").read_text()
 
 client = anthropic.Anthropic()
 response = client.messages.create(
@@ -46,4 +46,4 @@ S.P.A.R.K. is stateless — each invocation is independent.
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical prompt |
+| [`dist/prompts/spark.md`](../../../dist/prompts/spark.md) | Generated paste-ready prompt (built by `tools/build.py`) |

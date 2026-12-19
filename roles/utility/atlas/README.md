@@ -16,7 +16,7 @@ It supports two rendering modes:
 
 ## Quick Start
 
-1. Open the [`prompt.md`](prompt.md) file and copy the content of the code block.
+1. Open the [`dist/prompts/atlas.md`](../../../dist/prompts/atlas.md) file and copy the content of the code block.
 2. Start a **fresh conversation** in any advanced LLM (Claude, ChatGPT, Gemini, etc.).
 3. Paste and send. A.T.L.A.S. is ready immediately — submit coordinates as your first message.
 
@@ -84,7 +84,7 @@ If coordinates are ambiguous (e.g. unlabelled points, conflicting formats), A.T.
 ```python
 import anthropic, pathlib
 
-role_prompt = pathlib.Path("roles/utility/ascii-cartographer/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/atlas.md").read_text()
 
 coordinates = """
 Amsterdam: 52.3676, 4.9041
@@ -109,5 +109,4 @@ A.T.L.A.S. is stateless — each map request is independent.
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical prompt |
-| [`prompt-semanticode.md`](prompt-semanticode.md) | LOSSLESS SemantiCode variant |
+| [`dist/prompts/atlas.md`](../../../dist/prompts/atlas.md) | Generated paste-ready prompt (built by `tools/build.py`) |

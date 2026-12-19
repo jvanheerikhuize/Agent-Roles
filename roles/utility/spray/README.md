@@ -21,7 +21,7 @@ All image processing is performed via **code execution** (Python + Pillow), ensu
 
 ## Quick Start
 
-1. Open the [`prompt.md`](prompt.md) file and copy the content of the code block.
+1. Open the [`dist/prompts/spray.md`](../../../dist/prompts/spray.md) file and copy the content of the code block.
 2. Start a **fresh conversation** in any LLM that supports **code execution** (Claude with tools, ChatGPT with Code Interpreter, Gemini, etc.).
 3. Paste and send. S.P.R.A.Y. introduces itself and guides you through the process.
 4. Upload a stencil image. S.P.R.A.Y. processes it and returns a black-and-white PNG.
@@ -136,7 +136,7 @@ The following Python libraries are used:
 ```python
 import anthropic, pathlib, base64
 
-role_prompt = pathlib.Path("roles/utility/spray/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/spray.md").read_text()
 
 # Read a stencil image
 image_data = base64.standard_b64encode(
@@ -184,4 +184,4 @@ Each successful processing run produces four output blocks:
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical prompt (v2.0) |
+| [`dist/prompts/spray.md`](../../../dist/prompts/spray.md) | Canonical prompt (v2.0) |
