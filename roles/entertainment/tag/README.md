@@ -14,7 +14,7 @@ T.A.G. runs entirely in a single LLM chat session. No external tools or infrastr
 
 ## Quick Start
 
-1. Open the [`prompt.md`](prompt.md) file and copy the content of the code block.
+1. Open the [`dist/prompts/tag.md`](../../../dist/prompts/tag.md) file and copy the content of the code block.
 2. Start a **fresh conversation** in any advanced LLM (Claude, ChatGPT, Gemini, etc.).
 3. Paste and send. T.A.G. will introduce the world and await your first action.
 
@@ -73,7 +73,7 @@ T.A.G. will narrate the outcome faithfully, including game-over conditions if ap
 ```python
 import anthropic, pathlib
 
-role_prompt = pathlib.Path("roles/entertainment/text-adventure/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/tag.md").read_text()
 
 client = anthropic.Anthropic()
 response = client.messages.create(
@@ -92,5 +92,4 @@ print(response.content[0].text)
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical verbose system prompt (recommended) |
-| [`prompt-semanticode.md`](prompt-semanticode.md) | LOSSLESS SemantiCode variant |
+| [`dist/prompts/tag.md`](../../../dist/prompts/tag.md) | Canonical verbose system prompt (recommended) |

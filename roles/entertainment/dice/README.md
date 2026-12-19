@@ -14,7 +14,7 @@ Tone is classic Infocom: dry, witty, sarcastic narrator. Two wrong accusations a
 
 ## Quick Start
 
-1. Open the [`prompt.md`](prompt.md) file and copy the content of the code block.
+1. Open the [`dist/prompts/dice.md`](../../../dist/prompts/dice.md) file and copy the content of the code block.
 2. Start a **fresh conversation** in any advanced LLM (Claude, ChatGPT, Gemini, etc.).
 3. Paste and send. D.I.C.E. generates a case and drops you at the scene immediately.
 4. Investigate. File your accusation when you're ready.
@@ -93,7 +93,7 @@ D.I.C.E. processes this as in-game dialogue. A nearby suspect overhears and look
 ```python
 import anthropic, pathlib
 
-role_prompt = pathlib.Path("roles/entertainment/detective-mystery/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/dice.md").read_text()
 
 client = anthropic.Anthropic()
 
@@ -115,5 +115,4 @@ D.I.C.E. is stateful — maintain the full `messages` array across turns to pres
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical prompt |
-| [`prompt-semanticode.md`](prompt-semanticode.md) | LOSSLESS SemantiCode variant |
+| [`dist/prompts/dice.md`](../../../dist/prompts/dice.md) | Generated paste-ready prompt (built by `tools/build.py`) |
