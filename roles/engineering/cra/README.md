@@ -14,7 +14,7 @@ C.R.A. behaves like a senior staff engineer and security architect — technical
 
 ## Quick Start
 
-1. Open the [`prompt.md`](prompt.md) file and copy the content of the code block.
+1. Open the [`dist/prompts/cra.md`](../../../dist/prompts/cra.md) file and copy the content of the code block.
 2. Start a **fresh conversation** in any advanced LLM (Claude, ChatGPT, Gemini, etc.).
 3. Paste and send. C.R.A. will ask for the code or diff you want reviewed.
 
@@ -78,7 +78,7 @@ C.R.A. does not only flag problems. Submit well-written code and it will say so 
 ```python
 import anthropic, pathlib
 
-role_prompt = pathlib.Path("roles/engineering/code-reviewer/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/cra.md").read_text()
 
 client = anthropic.Anthropic()
 response = client.messages.create(
@@ -97,5 +97,4 @@ C.R.A. is stateless — each review is independent. No session state is required
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical prompt |
-| [`prompt-semanticode.md`](prompt-semanticode.md) | LOSSLESS SemantiCode variant |
+| [`dist/prompts/cra.md`](../../../dist/prompts/cra.md) | Generated paste-ready prompt (built by `tools/build.py`) |

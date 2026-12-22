@@ -19,7 +19,7 @@ All output is in **Dutch**, with the dry wit of a classic Infocom narrator. The 
 ```
                     ┌─────────────────────────────┐
                     │       GM's LLM Session       │
-                    │  loads: prompt.md (hub)      │
+                    │  loads: echo.md (hub)        │
                     │  knows: full world state,    │
                     │         all secrets,         │
                     │         truth record         │
@@ -78,7 +78,7 @@ E.C.H.O. supports 15 game types. Choose one or use `/speltype WILLEKEURIG` to le
 
 ### 1. Configure the game
 
-Open [`prompt.md`](prompt.md), copy the code block, and paste it into a fresh LLM session. E.C.H.O. renders a welcome screen and waits for configuration.
+Open [`dist/prompts/echo.md`](../../../dist/prompts/echo.md), copy the code block, and paste it into a fresh LLM session. E.C.H.O. renders a welcome screen and waits for configuration.
 
 ```
 /speltype [type|WILLEKEURIG]   — pick a game type or let E.C.H.O. choose
@@ -206,7 +206,7 @@ Onderweg: SPELER_2 — H4/5
 import anthropic, pathlib
 
 # GM session — load the hub prompt
-gm_prompt = pathlib.Path("roles/entertainment/echo/prompt.md").read_text()
+gm_prompt = pathlib.Path("dist/prompts/echo.md").read_text()
 
 client = anthropic.Anthropic()
 messages = [{"role": "user", "content": "/speltype heist\n/spelers 3\n/groep #spel"}]
@@ -231,7 +231,6 @@ E.C.H.O. is **stateful** — the full `messages` array must be preserved across 
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | GM hub prompt — canonical full-length version |
+| [`dist/prompts/echo.md`](../../../dist/prompts/echo.md) | GM hub prompt — canonical full-length version |
 | [`prompt-player.md`](prompt-player.md) | Player spoke template — filled per player by the GM's LLM |
-| [`prompt-semanticode.md`](prompt-semanticode.md) | LOSSLESS SemantiCode variant of the GM prompt |
 | [`README-player.md`](README-player.md) | Player instruction manual — share this with players before the session |

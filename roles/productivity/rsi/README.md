@@ -16,7 +16,7 @@ R.S.I. is a single-shot synthesis agent. It receives the combined output of all 
 
 ## Quick Start
 
-1. Open [`prompt.md`](prompt.md) and copy everything inside the code block.
+1. Open [`dist/prompts/rsi.md`](../../../dist/prompts/rsi.md) and copy everything inside the code block.
 2. Start a **fresh conversation** in any advanced LLM (Claude, ChatGPT, Gemini, etc.).
 3. Paste and send. Then provide the merged findings from all four auditors as the user message.
 
@@ -27,7 +27,7 @@ R.S.I. is a single-shot synthesis agent. It receives the combined output of all 
 ```python
 import anthropic, pathlib, json
 
-role_prompt = pathlib.Path("roles/productivity/rsi/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/rsi.md").read_text()
 
 merged_input = json.dumps({
     "persistent_context": context_md,
@@ -67,4 +67,4 @@ S.P.A.R.K.  (innovation) ──┘
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical prompt |
+| [`dist/prompts/rsi.md`](../../../dist/prompts/rsi.md) | Generated paste-ready prompt (built by `tools/build.py`) |

@@ -16,7 +16,7 @@ Part of the RSI audit pipeline: P.R.O.B.E. (quality) runs in parallel with S.E.N
 
 ## Quick Start
 
-1. Open [`prompt.md`](prompt.md) and copy everything inside the code block.
+1. Open [`dist/prompts/probe.md`](../../../dist/prompts/probe.md) and copy everything inside the code block.
 2. Start a **fresh conversation** in any advanced LLM (Claude, ChatGPT, Gemini, etc.).
 3. Paste and send. Then provide repository context as the user message.
 
@@ -27,7 +27,7 @@ Part of the RSI audit pipeline: P.R.O.B.E. (quality) runs in parallel with S.E.N
 ```python
 import anthropic, pathlib
 
-role_prompt = pathlib.Path("roles/engineering/probe/prompt.md").read_text()
+role_prompt = pathlib.Path("dist/prompts/probe.md").read_text()
 
 client = anthropic.Anthropic()
 response = client.messages.create(
@@ -46,4 +46,4 @@ P.R.O.B.E. is stateless — each invocation is independent.
 
 | File | Description |
 |------|-------------|
-| [`prompt.md`](prompt.md) | Canonical prompt |
+| [`dist/prompts/probe.md`](../../../dist/prompts/probe.md) | Generated paste-ready prompt (built by `tools/build.py`) |
