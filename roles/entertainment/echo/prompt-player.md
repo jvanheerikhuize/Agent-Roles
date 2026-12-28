@@ -1,5 +1,8 @@
 # E.C.H.O. — Player Spoke Template
 
+> **Superseded:** not used and not shipped. The live template is `OUT:SPOKE_TEMPLATE` in
+> [`role.md`](role.md); change that one.
+
 > **Usage:** This file is a fill-in template. The GM's LLM replaces all `{{PLACEHOLDERS}}`
 > with player-specific values when running `GENEREER SPOKE [SPELER_ID]`.
 > The completed spoke is sent **privately** to the individual player.

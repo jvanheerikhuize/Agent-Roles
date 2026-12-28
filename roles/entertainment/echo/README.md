@@ -223,7 +223,7 @@ messages.append({"role": "assistant", "content": response.content[0].text})
 messages.append({"role": "user", "content": "GENEREER SPOKE SPELER_1"})
 ```
 
-E.C.H.O. is **stateful** — the full `messages` array must be preserved across turns. Each player's spoke session is a separate stateful instance with its own `messages` array. The `prompt-player.md` template is filled by the GM's LLM; it is not loaded directly by players.
+E.C.H.O. is **stateful** — the full `messages` array must be preserved across turns. Each player's spoke session is a separate stateful instance with its own `messages` array. The GM's LLM fills the spoke template built into the hub prompt (`OUT:SPOKE_TEMPLATE`).
 
 ---
 
@@ -232,5 +232,5 @@ E.C.H.O. is **stateful** — the full `messages` array must be preserved across 
 | File | Description |
 |------|-------------|
 | [`dist/prompts/echo.md`](../../../dist/prompts/echo.md) | GM hub prompt — canonical full-length version |
-| [`prompt-player.md`](prompt-player.md) | Player spoke template — filled per player by the GM's LLM |
+| [`prompt-player.md`](prompt-player.md) | Superseded — the spoke template now lives in [`role.md`](role.md) |
 | [`README-player.md`](README-player.md) | Player instruction manual — share this with players before the session |
