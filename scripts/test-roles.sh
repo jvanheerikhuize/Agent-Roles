@@ -130,7 +130,25 @@ for slug in "${slugs[@]}"; do
         fi
     fi
 
-    # 6. optional live LLM smoke test
+    # 6. built prompts are self-contained: no pointer to an unshipped template
+    if grep -q 'prompt-player\.md' "$ppath"; then
+        fail "$slug" "prompt refers to prompt-player.md, which is not shipped"
+    fi
+
+    # 7. E.C.H.O. placeholders named in STEP-7 exist in the inlined spoke template
+    if [[ "$slug" == "echo" ]]; then
+        template=$(sed -n '/^OUT:SPOKE_TEMPLATE:/,/^END OUT:SPOKE_TEMPLATE/p' "$ppath")
+        names=$(sed -n '/STEP-7 /,/STEP-8 /p' "$ppath" | grep -oE '\{\{[A-Z_]+\}\}' | sort -u) || true
+        if [[ -z "$template" || -z "$names" ]]; then
+            fail "$slug" "spoke template or STEP-7 placeholders not found"
+        fi
+        for name in $names; do
+            [[ "$name" == "{{PLACEHOLDERS}}" ]] && continue
+            grep -qF "$name" <<<"$template" || fail "$slug" "$name named in STEP-7 is not in the spoke template"
+        done
+    fi
+
+    # 8. optional live LLM smoke test
     if $LLM_SMOKE; then
         if [[ -z "${ANTHROPIC_API_KEY:-}${OPENAI_API_KEY:-}" ]]; then
             fail "$slug" "--llm-smoke requested but no API key in env"
